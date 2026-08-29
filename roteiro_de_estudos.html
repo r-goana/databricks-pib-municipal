@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro de Estudos — Dados &amp; Databricks</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel2: #1e222b;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #ff7a00;
+    --accent2: #4fc3f7;
+    --green: #7bd88f;
+    --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
+  header {
+    padding: 60px 20px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a1d26 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0 0 10px; font-size: 2rem; }
+  header h1 .logo { color: var(--accent); }
+  header p { color: var(--muted); margin: 0; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,17,21,.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: .85rem;
+    padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+  }
+  nav a:hover { color: var(--text); border-color: var(--accent); }
+  h2 {
+    margin: 56px 0 16px; font-size: 1.45rem;
+    border-left: 4px solid var(--accent); padding-left: 12px;
+  }
+  h3 { margin: 28px 0 8px; color: var(--accent2); font-size: 1.05rem; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px; margin: 12px 0;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .badge {
+    display: inline-block; font-size: .72rem; font-weight: 600;
+    padding: 2px 10px; border-radius: 12px; margin-right: 6px;
+    background: #2a2f3a; color: var(--muted);
+  }
+  .badge.hot { background: rgba(255,122,0,.15); color: var(--accent); }
+  .badge.ok { background: rgba(123,216,143,.12); color: var(--green); }
+  code, pre {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: .85rem;
+  }
+  code { background: var(--panel2); padding: 2px 6px; border-radius: 5px; }
+  pre {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px; overflow-x: auto;
+    position: relative;
+  }
+  .copybtn {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--panel); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 6px;
+    font-size: .72rem; padding: 4px 10px; cursor: pointer;
+  }
+  .copybtn:hover { color: var(--text); border-color: var(--accent); }
+  details {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 16px; margin: 10px 0;
+  }
+  details summary { cursor: pointer; color: var(--accent2); font-weight: 600; }
+  details[open] { border-color: #3a4150; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .step { display: flex; gap: 12px; margin: 14px 0; }
+  .step .num {
+    flex: 0 0 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: #101216; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--panel2); }
+  .muted { color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 70px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="logo">▦</span> Roteiro de Estudos — Dados &amp; Databricks</h1>
+  <p>Guia de jornada para quem está começando, construído a partir do projeto <code>databricks-pib-municipal</code></p>
+</header>
+
+<nav>
+  <a href="#comecar">Por onde começar</a>
+  <a href="#proximos">Próximos passos</a>
+  <a href="#exercicios">Exercícios</a>
+  <a href="#conceitos">Conceitos</a>
+  <a href="#prompts">Prompts prontos</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ===================== POR ONDE COMEÇAR ===================== -->
+<h2 id="comecar">🎯 Por onde começar primeiro</h2>
+
+<p class="muted">Ordem sugerida para quem está iniciando em dados. Não pule a fase 0 — SQL é a linguagem universal de dados e o retorno de aprendê-la bem é imediato.</p>
+
+<div class="step"><div class="num">0</div>
+  <div class="card" style="margin:0; flex:1">
+    <strong>Fundamentos de dados (1 semana)</strong>
+    <ul>
+      <li>O que é tabela, linha, coluna, tipo de dado, NULL</li>
+      <li>Chave primária, chave estrangeira, relações 1:N</li>
+      <li>OLTP (sistemas que gravam) vs OLAP (sistemas que analisam)</li>
+      <li>O que é um banco de dados, um data warehouse e um lakehouse</li>
+      <li><span class="badge ok">Grátis</span> Curso "Lakehouse Fundamentals" em academy.databricks.com</li>
+    </ul>
+  </div>
+</div>
+
+<div class="step"><div class="num">1</div>
+  <div class="card" style="margin:0; flex:1">
+    <strong>SQL do zero ao intermediário (2–3 semanas)</strong>
+    <ul>
+      <li><code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code></li>
+      <li>Agregações: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN/MAX</code> + <code>GROUP BY</code> + <code>HAVING</code></li>
+      <li>Joins: <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>FULL</code> — quando usar cada um</li>
+      <li>CTEs (<code>WITH</code>), subqueries, <code>CASE WHEN</code></li>
+      <li>Window functions: <code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>LAG/LEAD</code></li>
+      <li><span class="badge hot">Prática</span> Use as tabelas <code>pib_ouro_municipios</code> e <code>pib_per_capita_ouro</code> do projeto para treinar todos os exercícios abaixo</li>
+    </ul>
+  </div>
+</div>
+
+<div class="step"><div class="num">2</div>
+  <div class="card" style="margin:0; flex:1">
+    <strong>Engenharia de dados (1 mês)</strong>
+    <ul>
+      <li>ETL/ELT: o que é e a diferença</li>
+      <li>Arquitetura medalhão (bronze/silver/gold) — você já montou uma!</li>
+      <li>Delta Lake: transações, time travel, MERGE, VACUUM — refaça o módulo 1 sem olhar o gabarito</li>
+      <li>Orquestração: jobs agendados (módulo 8 do projeto)</li>
+      <li>Governança: catálogo, permissões, documentação (módulo 7)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="step"><div class="num">3</div>
+  <div class="card" style="margin:0; flex:1">
+    <strong>Análise &amp; apresentação (contínuo)</strong>
+    <ul>
+      <li>Transforme dados em perguntas de negócio respondidas</li>
+      <li>Dashboards (AI/BI) e storytelling com dados</li>
+      <li>Python + PySpark nos notebooks para o próximo nível</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== PRÓXIMOS PASSOS ===================== -->
+<h2 id="proximos">🧭 Dicas de próximos passos</h2>
+
+<div class="grid">
+  <div class="card">
+    <span class="badge hot">Faça primeiro</span>
+    <h3 style="margin-top:8px">Refaça o pipeline sozinho</h3>
+    <p class="muted">Apague nada — apenas repita o fluxo do README em uma nova pasta/schema. Fazer sem olhar o gabarito é o maior salto de aprendizado.</p>
+  </div>
+  <div class="card">
+    <span class="badge hot">Faça primeiro</span>
+    <h3 style="margin-top:8px">Monte o AI/BI Dashboard</h3>
+    <p class="muted">As 2 queries já estão salvas no workspace ("PIB Brasil por ano" e "Top 10 PIB per capita 2021"). Adicione 2 visuais a mais e publique.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Dataset novo</span>
+    <h3 style="margin-top:8px">Ingira uma fonte nova do SIDRA</h3>
+    <p class="muted">Sugestões: IPCA (tabela 1737), PNAD desemprego (4093), CAGED. Repita bronze→silver→gold e faça um join com o que já existe.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Análise</span>
+    <h3 style="margin-top:8px">Deflacione o PIB com o IPCA</h3>
+    <p class="muted">Baixe o IPCA e calcule o PIB "real" (descontando inflação). É o exercício que une duas fontes e um conceito econômico real.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Automação</span>
+    <h3 style="margin-top:8px">Ative o job agendado</h3>
+    <p class="muted">O job <code>refresh_pib_gold</code> está pausado. Ative, deixe rodar uma semana e compare o histórico de execuções.</p>
+  </div>
+  <div class="card">
+    <span class="badge">IA</span>
+    <h3 style="margin-top:8px">Teste o Genie</h3>
+    <p class="muted">Crie um Genie Space com as tabelas gold e pergunte em português. Compare o SQL gerado com o seu.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Código</span>
+    <h3 style="margin-top:8px">Aprenda PySpark no notebook</h3>
+    <p class="muted">No notebook SQL, células <code>%python</code> rodam no warehouse serverless. Tente refazer a ingestão com <code>spark.read</code> e <code>DataFrame</code>.</p>
+  </div>
+  <div class="card">
+    <span class="badge ok">Gratuito</span>
+    <h3 style="margin-top:8px">Databricks Academy</h3>
+    <p class="muted">academy.databricks.com tem trilhas gratuitas: Data Analyst, Data Engineer e Lakehouse Fundamentals.</p>
+  </div>
+</div>
+
+<!-- ===================== EXERCÍCIOS ===================== -->
+<h2 id="exercicios">🏋️ Exercícios essenciais</h2>
+<p class="muted">Todos rodam em <code>workspace.pib.pib_ouro_municipios</code> (PIB por município/ano) e <code>workspace.pib.pib_per_capita_ouro</code> (com população). As respostas estão escondidas — tente antes de abrir.</p>
+
+<div class="card">
+  <h3>Nível 1 — Aquecimento (SELECT/WHERE/ORDER)</h3>
+  <ol>
+    <li>Liste os 5 municípios com maior PIB em 2021.</li>
+    <li>Qual o PIB do município de "Curitiba - PR" em 2015?</li>
+    <li>Quantos municípios distintos aparecem na tabela gold?</li>
+  </ol>
+  <details><summary>Ver dicas/gabarito</summary>
+<pre><code>SELECT municipio, ROUND(pib_total/1000000,1) AS pib_bi
+FROM workspace.pib.pib_ouro_municipios
+WHERE ano = 2021 ORDER BY pib_total DESC LIMIT 5;
+
+SELECT pib_total FROM workspace.pib.pib_ouro_municipios
+WHERE municipio = 'Curitiba - PR' AND ano = 2015;
+
+SELECT COUNT(DISTINCT cod_municipio)
+FROM workspace.pib.pib_ouro_municipios;</code></pre>
+  </details>
+</div>
+
+<div class="card">
+  <h3>Nível 2 — Agregações (GROUP BY/HAVING)</h3>
+  <ol start="4">
+    <li>Qual a soma do VAB da agropecuária por UF em 2021? (dica: <code>SPLIT_PART(municipio,' - ',2)</code>)</li>
+    <li>Em que ano o PIB somado de todos os municípios foi maior?</li>
+    <li>Quantos municípios tinham PIB acima de R$ 10 bilhões em 2021?</li>
+  </ol>
+  <details><summary>Ver dicas/gabarito</summary>
+<pre><code>SELECT SPLIT_PART(municipio,' - ',2) AS uf,
+       ROUND(SUM(vab_agropecuaria)/1000000,1) AS agro_bi
+FROM workspace.pib.pib_ouro_municipios
+WHERE ano = 2021 GROUP BY uf ORDER BY agro_bi DESC;
+
+SELECT ano, SUM(pib_total) AS total
+FROM workspace.pib.pib_ouro_municipios
+GROUP BY ano ORDER BY total DESC LIMIT 1;
+
+SELECT COUNT(*) FROM workspace.pib.pib_ouro_municipios
+WHERE ano = 2021 AND pib_total > 10000000;</code></pre>
+  </details>
+</div>
+
+<div class="card">
+  <h3>Nível 3 — Joins</h3>
+  <ol start="7">
+    <li>Para 2021, liste os 10 municípios com maior PIB per capita e mostre também a população.</li>
+    <li>Encontre municípios que existem na tabela de PIB mas NÃO na de população (LEFT JOIN + IS NULL).</li>
+  </ol>
+  <details><summary>Ver dicas/gabarito</summary>
+<pre><code>SELECT p.municipio, p.pib_per_capita_reais, p.populacao
+FROM workspace.pib.pib_per_capita_ouro p
+WHERE p.ano = 2021
+ORDER BY p.pib_per_capita_reais DESC LIMIT 10;
+
+SELECT DISTINCT p.cod_municipio, p.municipio
+FROM workspace.pib.pib_ouro_municipios p
+LEFT JOIN workspace.pib.populacao_silver pop
+  ON p.cod_municipio = pop.cod_municipio AND p.ano = pop.ano
+WHERE p.ano = 2021 AND pop.cod_municipio IS NULL;</code></pre>
+  </details>
+</div>
+
+<div class="card">
+  <h3>Nível 4 — Window functions</h3>
+  <ol start="9">
+    <li>Ranking de municípios por PIB dentro de cada UF (2021): <code>ROW_NUMBER() OVER (PARTITION BY uf ORDER BY pib_total DESC)</code>.</li>
+    <li>Crescimento do PIB ano a ano do Brasil: <code>LAG(total) OVER (ORDER BY ano)</code> para calcular a variação %.</li>
+  </ol>
+  <details><summary>Ver dicas/gabarito</summary>
+<pre><code>WITH base AS (
+  SELECT SPLIT_PART(municipio,' - ',2) AS uf, municipio, pib_total
+  FROM workspace.pib.pib_ouro_municipios WHERE ano = 2021
+)
+SELECT uf, municipio, pib_total,
+       ROW_NUMBER() OVER (PARTITION BY uf ORDER BY pib_total DESC) AS rank_uf
+FROM base
+QUALIFY rank_uf <= 3
+ORDER BY uf, rank_uf;
+
+WITH brasil AS (
+  SELECT ano, SUM(pib_total) AS total
+  FROM workspace.pib.pib_ouro_municipios GROUP BY ano
+)
+SELECT ano, total,
+       ROUND((total - LAG(total) OVER (ORDER BY ano)) / LAG(total) OVER (ORDER BY ano) * 100, 2) AS var_pct
+FROM brasil ORDER BY ano;</code></pre>
+  </details>
+</div>
+
+<div class="card">
+  <h3>Nível 5 — Desafio de projeto</h3>
+  <ol start="11">
+    <li><strong>Desafio completo:</strong> baixe o IPCA mensal (SIDRA tabela 1737), crie bronze→silver→gold, e calcule o PIB real de 2021 (valores de 2010 corrigidos pela inflação). Documente tudo no README e suba no GitHub.</li>
+    <li><strong>Desafio Delta:</strong> insira propositalmente um erro em 10 municípios com MERGE, mostre o erro, e desfaça com RESTORE — sem olhar o módulo 1.</li>
+  </ol>
+</div>
+
+<!-- ===================== CONCEITOS ===================== -->
+<h2 id="conceitos">📚 Conceitos que você precisa dominar</h2>
+
+<div class="card">
+  <table>
+    <tr><th>Conceito</th><th>O que é</th><th>Onde você já usou no projeto</th></tr>
+    <tr><td>Linha / Coluna</td><td>Registro individual / atributo do registro</td><td>Cada município-ano é uma linha; <code>pib_total</code> é coluna</td></tr>
+    <tr><td>Chave primária</td><td>Identificador único de uma linha</td><td><code>cod_municipio + ano</code> identifica uma linha da gold</td></tr>
+    <tr><td>Chave estrangeira</td><td>Referência a outra tabela</td><td><code>cod_municipio</code> ligando PIB e população</td></tr>
+    <tr><td>NULL</td><td>Valor ausente (não é zero, não é vazio)</td><td>Dados sigilosos do IBGE viraram NULL na silver</td></tr>
+    <tr><td>OLTP vs OLAP</td><td>Transacional (grava) vs Analítico (lê em massa)</td><td>Databricks SQL warehouse é OLAP</td></tr>
+    <tr><td>Data warehouse</td><td>Repositório estruturado para análise/BI</td><td>Suas tabelas catalogadas</td></tr>
+    <tr><td>Data lake</td><td>Armazenamento bruto de arquivos de qualquer formato</td><td>CSVs no volume <code>/Volumes/.../raw</code></td></tr>
+    <tr><td>Lakehouse</td><td>Lake + warehouse na mesma plataforma</td><td>Databricks = lakehouse</td></tr>
+    <tr><td>ETL / ELT</td><td>Extrair-Transformar-Carregar (ou carregar antes de transformar)</td><td>Seu pipeline SIDRA → bronze → silver → gold</td></tr>
+    <tr><td>Medalhão</td><td>Camadas bronze/silver/gold com propósito definido</td><td>Módulo 2</td></tr>
+    <tr><td>Delta Lake</td><td>Formato de tabela com transações ACID sobre Parquet</td><td>Módulo 1 (time travel, MERGE...)</td></tr>
+    <tr><td>ACID</td><td>Atomicidade, Consistência, Isolamento, Durabilidade</td><td>MERGE atômico do módulo 1</td></tr>
+    <tr><td>Time travel</td><td>Ler versões anteriores da tabela</td><td><code>VERSION AS OF 0</code> / <code>RESTORE</code></td></tr>
+    <tr><td>Catalog / Schema</td><td>Organização hierárquica: catálogo &gt; schema &gt; tabela</td><td><code>workspace.pib.pib_ouro_municipios</code></td></tr>
+    <tr><td>Orquestração</td><td>Agendar/coordenar execuções de pipelines</td><td>Lakeflow Job das segundas 3h</td></tr>
+    <tr><td>Governança</td><td>Permissões, tags, documentação, lineage</td><td>Módulo 7</td></tr>
+    <tr><td>Batch vs Streaming</td><td>Processa em blocos agendados vs contínuo</td><td>Seu job é batch (comece por aqui)</td></tr>
+    <tr><td>Parquet</td><td>Formato de arquivo colunar e comprimido</td><td>37MB de CSV viraram ~1,3MB em Parquet/zstd</td></tr>
+  </table>
+</div>
+
+<!-- ===================== PROMPTS ===================== -->
+<h2 id="prompts">🤖 Prompts prontos para usar comigo (opencode)</h2>
+<p class="muted">Copie e cole — cada prompt abaixo dispara uma sessão de apoio direto no seu terminal.</p>
+
+<h3>📖 Estudo de conceitos</h3>
+<div class="card"><pre><code>Me explique o conceito de [CONCEITO] usando exemplos do meu projeto databricks-pib-municipal (tabelas workspace.pib.*). Depois me faça 3 perguntas para verificar se entendi.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<div class="card"><pre><code>Monte um quiz de 10 perguntas sobre Delta Lake (time travel, MERGE, VACUUM, OPTIMIZE) com dificuldade crescente. Faça uma pergunta por vez e espere minha resposta.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<h3>🏋️ Exercícios e correção</h3>
+<div class="card"><pre><code>Gere 5 exercícios de SQL com dificuldade crescente usando as tabelas workspace.pib.pib_ouro_municipios e pib_per_capita_ouro. Não me mostre o gabarito: eu envio minhas queries e você corrige e explica.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<div class="card"><pre><code>Revise meu SQL e explique o que pode melhorar (performance, legibilidade, boas práticas):
+[COLE SEU SQL AQUI]</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<h3>🧪 Novos dados no pipeline</h3>
+<div class="card"><pre><code>Vamos adicionar a tabela [NOME, ex: 1737 - IPCA] da API SIDRA ao pipeline medalhão do projeto. Baixe os dados, suba no volume, crie bronze/silver/gold e um join com as tabelas existentes. Pare e me avise se algo atingir limite do plano Free.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<h3>📊 Análises</h3>
+<div class="card"><pre><code>Sugira 5 análises de negócio interessantes para os dados de PIB municipal e escreva as queries. Explique o insight de cada uma para eu apresentar no meu dashboard.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<h3>🔍 Debug e verificação</h3>
+<div class="card"><pre><code>Deu este erro quando rodei: [COLE O ERRO]. Explique a causa em português simples e me dê a correção.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<div class="card"><pre><code>Verifique o consumo de DUs do meu workspace hoje (query history via CLI/SDK) e me diga se estou longe ou perto do limite do plano Free.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<h3>🎓 Revisão geral</h3>
+<div class="card"><pre><code>Me explique como se eu tivesse 10 anos: o que cada camada do medalhão faz, usando meu projeto como exemplo. Depois me pergunte onde cada tabela do projeto se encaixa.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<h3>📦 GitHub</h3>
+<div class="card"><pre><code>Adicione ao repositório os arquivos novos do projeto, crie um commit com mensagem clara e faça o push para o GitHub.</code><button class="copybtn" onclick="copy(this)">copiar</button></pre></div>
+
+<footer>Gerado a partir do projeto databricks-pib-municipal · Bons estudos! 🚀</footer>
+</div>
+
+<script>
+function copy(btn) {
+  const pre = btn.parentElement;
+  const text = pre.innerText.replace(/copiar$/, '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copiado!';
+    setTimeout(() => btn.textContent = 'copiar', 1500);
+  });
+}
+</script>
+</body>
+</html>
