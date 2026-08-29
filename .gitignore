@@ -1,0 +1,10 @@
+# Segredos
+.env
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dados brutos (reproduzíveis via scripts/download_dados.sh)
+data/*.csv
